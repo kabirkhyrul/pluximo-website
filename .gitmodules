@@ -1,0 +1,12 @@
+[submodule "theme"]
+	path = theme
+	url = git@github.com:kabirkhyrul/pluximo.git
+[submodule "pluximo-ai-editor"]
+	path = pluximo-ai-editor
+	url = git@github.com:kabirkhyrul/pluximo-ai-editor.git
+[submodule ".agents"]
+	path = .agents
+	url = git@github-dev:devkabir/.agents.git
+[submodule ".claude"]
+	path = .claude
+	url = git@github-dev:devkabir/.agents.git
