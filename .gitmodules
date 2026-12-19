@@ -10,3 +10,9 @@
 [submodule ".claude"]
 	path = .claude
 	url = git@github-dev:devkabir/.agents.git
+[submodule "code-index"]
+	path = code-index
+	url = git@github-dev:devkabir/code-index.git
+[submodule "pluximo-site-kit"]
+	path = pluximo-site-kit
+	url = git@github.com:kabirkhyrul/pluximo-site-kit.git

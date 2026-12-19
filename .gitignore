@@ -1,6 +1,3 @@
-*.png
-*.zip
-*.md
-*.html
-*.json
-*.py
+!wp-block-reference-guides/**/*.md
+!site-context/**/*.md
+*

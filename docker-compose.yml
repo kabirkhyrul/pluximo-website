@@ -1,3 +1,5 @@
+name: website
+
 services:
   db:
     image: mysql:8.0
@@ -10,7 +12,16 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-uroot",
+          "-prootpassword",
+        ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -22,16 +33,20 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8080:80"
+      - "28473:80"
+    labels:
+      - dev.orbstack.domains=website.local
     environment:
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DEBUG: 1
+      WP_ENVIRONMENT_TYPE: local # app passwords over http://localhost
     volumes:
       - wp_data:/var/www/html
       - ./theme:/var/www/html/wp-content/themes/pluximo
+      - ./pluximo-ai-editor:/var/www/html/wp-content/plugins/pluximo-ai-editor
 
 volumes:
   db_data:
